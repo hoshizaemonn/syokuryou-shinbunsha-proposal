@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>株式会社食料新聞社 — 総合提案レポート</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --primary: #1a5632;
+    --primary-light: #2d8a4e;
+    --primary-pale: #e8f5ec;
+    --accent: #e67e22;
+    --accent-light: #f39c12;
+    --dark: #1a1a2e;
+    --text: #2c3e50;
+    --text-light: #7f8c8d;
+    --bg: #fafbfc;
+    --white: #ffffff;
+    --red: #e74c3c;
+    --blue: #3498db;
+    --purple: #9b59b6;
+    --card-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    --card-hover: 0 8px 40px rgba(0,0,0,0.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, #0d3320 100%);
+    color: white;
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 40px;
+    padding: 6px 24px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 900;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+  .hero p {
+    font-size: 16px;
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ===== CONTAINER ===== */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== SECTION ===== */
+  .section {
+    padding: 60px 0;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-weight: 900;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+  .section-subtitle {
+    color: var(--text-light);
+    font-size: 15px;
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ddd, transparent);
+    margin: 0 auto;
+    max-width: 800px;
+  }
+
+  /* ===== COMPANY OVERVIEW ===== */
+  .company-overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .company-left {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: var(--card-shadow);
+    border-left: 5px solid var(--primary);
+  }
+  .company-left h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 16px;
+  }
+  .company-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .company-table th {
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-light);
+    border-bottom: 1px solid #f0f0f0;
+    width: 110px;
+    vertical-align: top;
+  }
+  .company-table td {
+    padding: 10px 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .company-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .biz-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .biz-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-hover);
+  }
+  .biz-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .biz-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .biz-card p {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  .company-mission {
+    background: linear-gradient(135deg, var(--primary-pale), #d4edda);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+  .company-mission .mission-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .company-mission .mission-text {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--primary);
+  }
+  .sns-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: white;
+    margin-top: 10px;
+    transition: opacity 0.2s;
+  }
+  .sns-link-btn:hover { opacity: 0.85; }
+  .sns-link-btn.fb { background: #1877f2; }
+  .sns-link-btn.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .sns-link-btn.tw { background: #000; }
+
+  /* ===== STAT CARDS (新聞業界) ===== */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .stat-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    border-top: 4px solid var(--red);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-hover);
+  }
+  .stat-number {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1.1;
+  }
+  .stat-unit {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .stat-label {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-top: 8px;
+  }
+  .stat-sub {
+    font-size: 12px;
+    color: #bbb;
+    margin-top: 4px;
+  }
+
+  /* ===== CHART (BAR) ===== */
+  .chart-container {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 40px;
+  }
+  .chart-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--dark);
+  }
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bar-label {
+    width: 80px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .bar-track {
+    flex: 1;
+    height: 32px;
+    background: #f0f0f0;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    transition: width 1s ease;
+  }
+  .bar-value {
+    width: 70px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  /* ===== HOPE BOX ===== */
+  .hope-box {
+    background: linear-gradient(135deg, var(--primary-pale), #d4edda);
+    border-radius: 16px;
+    padding: 32px;
+    border-left: 5px solid var(--primary);
+  }
+  .hope-box h3 {
+    color: var(--primary);
+    font-size: 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hope-box p {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  /* ===== AI SECTION ===== */
+  .ai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .ai-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--card-shadow);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .ai-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-hover);
+  }
+  .ai-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+  .ai-card.now::before { background: linear-gradient(90deg, var(--accent), var(--accent-light)); }
+  .ai-card.future::before { background: linear-gradient(90deg, var(--purple), #c39bd3); }
+  .ai-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .ai-tag.now { background: #fef3e2; color: var(--accent); }
+  .ai-tag.future { background: #f3e8f9; color: var(--purple); }
+  .ai-card h4 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--dark);
+  }
+  .ai-card p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+  .ai-card .effect {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .ai-card .effect span {
+    color: var(--primary-light);
+  }
+
+  /* ===== FLOW DIAGRAM ===== */
+  .flow-container {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: var(--card-shadow);
+  }
+  .flow-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    text-align: center;
+    color: var(--dark);
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    padding: 16px 22px;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 130px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(26,86,50,0.2);
+  }
+  .flow-step small {
+    display: block;
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: 2px;
+    font-weight: 400;
+  }
+  .flow-arrow {
+    font-size: 24px;
+    color: var(--accent);
+    margin: 0 8px;
+    font-weight: 900;
+  }
+
+  /* ===== HP SECTION ===== */
+  .hp-compare {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    align-items: stretch;
+    margin-bottom: 40px;
+  }
+  .hp-box {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--card-shadow);
+  }
+  .hp-box.current { border-top: 4px solid var(--red); }
+  .hp-box.proposed { border-top: 4px solid var(--primary); }
+  .hp-box h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hp-box.current h4 { color: var(--red); }
+  .hp-box.proposed h4 { color: var(--primary); }
+  .hp-list {
+    list-style: none;
+  }
+  .hp-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .hp-list li:last-child { border-bottom: none; }
+  .hp-icon { flex-shrink: 0; font-size: 16px; }
+  .hp-arrow-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: var(--accent);
+    font-weight: 900;
+  }
+
+  /* ===== SNS SECTION ===== */
+  .sns-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .sns-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .sns-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-hover);
+  }
+  .sns-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .sns-card.fb::before { background: #1877f2; }
+  .sns-card.ig::before { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .sns-card.tw::before { background: #000; }
+  .sns-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 12px;
+  }
+  .sns-logo.fb { background: #1877f2; }
+  .sns-logo.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .sns-logo.tw { background: #000; }
+  .sns-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+  .sns-followers {
+    font-size: 32px;
+    font-weight: 900;
+    margin: 8px 0 4px;
+  }
+  .sns-card.fb .sns-followers { color: #1877f2; }
+  .sns-card.ig .sns-followers { color: #e6683c; }
+  .sns-card.tw .sns-followers { color: #000; }
+  .sns-followers-label {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 16px;
+  }
+  .sns-status {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .sns-status.good { background: #d4edda; color: #155724; }
+  .sns-status.grow { background: #fff3cd; color: #856404; }
+  .sns-status.weak { background: #f8d7da; color: #721c24; }
+  .sns-advice {
+    font-size: 13px;
+    color: var(--text-light);
+    text-align: left;
+    line-height: 1.7;
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  /* ===== SNS IMPROVEMENT ===== */
+  .sns-improve {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: var(--card-shadow);
+  }
+  .improve-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .improve-steps {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .improve-step {
+    flex: 1;
+    min-width: 200px;
+    max-width: 240px;
+    text-align: center;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    position: relative;
+  }
+  .improve-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-weight: 900;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .improve-step h5 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--dark);
+  }
+  .improve-step p {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* ===== STRATEGY ===== */
+  .strategy-box {
+    background: linear-gradient(135deg, var(--dark), #16213e);
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+    text-align: center;
+  }
+  .strategy-box h3 {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .strategy-box .sub {
+    font-size: 14px;
+    opacity: 0.6;
+    margin-bottom: 28px;
+  }
+  .strategy-pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .pillar {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 24px 16px;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s;
+  }
+  .pillar:hover {
+    background: rgba(255,255,255,0.14);
+  }
+  .pillar-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+  .pillar h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .pillar p {
+    font-size: 12px;
+    opacity: 0.7;
+    line-height: 1.6;
+  }
+  .strategy-bottom {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 14px;
+    opacity: 0.8;
+  }
+  .strategy-bottom strong {
+    color: var(--accent-light);
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--text-light);
+    font-size: 13px;
+    border-top: 1px solid #eee;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 28px; }
+    .company-overview { grid-template-columns: 1fr; }
+    .stats-row, .ai-grid, .sns-cards, .strategy-pillars { grid-template-columns: 1fr; }
+    .hp-compare { grid-template-columns: 1fr; gap: 16px; }
+    .hp-arrow-col { transform: rotate(90deg); padding: 8px 0; }
+    .flow-row { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-badge">PROPOSAL REPORT 2026</div>
+  <h1>株式会社食料新聞社</h1>
+  <p>AI・HP・SNS活用と新聞業界の課題解決に向けた総合提案レポート</p>
+</div>
+
+<div class="container">
+
+<!-- ===== SECTION 0: 会社概要 ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number" style="background: var(--dark);">&#x1F3E2;</div>
+    <h2 class="section-title">食料新聞社とは？</h2>
+    <p class="section-subtitle">昭和9年創業 — 和食・伝統食品を90年以上報道し続ける唯一無二の業界専門紙</p>
+  </div>
+
+  <div class="company-mission" style="margin-bottom: 28px;">
+    <div class="mission-label">MISSION</div>
+    <div class="mission-text">「伝統食を次世代に受け継ぐ」</div>
+  </div>
+
+  <div class="company-overview">
+    <!-- LEFT: 基本情報テーブル -->
+    <div class="company-left">
+      <h3>会社基本情報</h3>
+      <table class="company-table">
+        <tr><th>会社名</th><td>株式会社食料新聞社</td></tr>
+        <tr><th>創業</th><td>昭和9年（1934年）10月</td></tr>
+        <tr><th>所在地</th><td>東京都台東区浅草橋5-9-4 MSビル2F</td></tr>
+        <tr><th>電話</th><td>03-5835-4919（ショクイク）</td></tr>
+        <tr><th>発行形態</th><td>旬刊（毎月1日・11日・21日 発行）</td></tr>
+        <tr><th>購読料</th><td>年間 31,020円（税込）</td></tr>
+        <tr><th>公式サイト</th><td><a href="https://www.syokuryou-shinbun.com/" target="_blank" style="color: var(--primary); text-decoration: underline;">syokuryou-shinbun.com</a></td></tr>
+        <tr><th>前身</th><td>月刊「味乃商報」（昭和9年創刊）</td></tr>
+      </table>
+    </div>
+
+    <!-- RIGHT: 事業内容カード -->
+    <div class="company-right">
+      <div class="biz-card">
+        <div class="biz-icon" style="background: #e8f5ec;">&#x1F4F0;</div>
+        <div>
+          <h4>食料新聞の発行（紙面）</h4>
+          <p>漬物・佃煮・惣菜・こんにゃく・豆腐・納豆・塩など日本各地の和日配・伝統食品の業界ニュースを旬刊で報道。メーカー、ベンダー、小売店、外食チェーンまで幅広くカバー。</p>
+        </div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-icon" style="background: #e3f2fd;">&#x1F4BB;</div>
+        <div>
+          <h4>電子版・デジタルメディア</h4>
+          <p>食料新聞電子版の運営、毎月30日付「食料新聞デジタル30」の配信、公式メールマガジン「食料新聞ニュース」の発行。2014年80周年記念でサイト開設。</p>
+        </div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-icon" style="background: #fef3e2;">&#x1F4E3;</div>
+        <div>
+          <h4>SNS「おいしい新聞 食料新聞社®」</h4>
+          <p>2017年12月に商標登録。Facebook・Instagram・Xの3媒体で、各地のおいしい伝統食品情報を発信。日本の食文化を次世代に伝える取材活動を展開。</p>
+        </div>
+      </div>
+      <div class="biz-card">
+        <div class="biz-icon" style="background: #f3e8f9;">&#x1F91D;</div>
+        <div>
+          <h4>広報・宣伝サービス</h4>
+          <p>新聞紙面と電子版・メールニュース・SNSを併用した、食品企業向けの広報・宣伝支援サービスを提供。展示会（SMTSなど）にも深く関与。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="chart-container" style="margin-top: 24px;">
+    <div class="chart-title">沿革ハイライト</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label" style="width:100px;">1934年</div>
+        <div class="bar-track"><div class="bar-fill" style="width:20%; background: linear-gradient(90deg, var(--primary), var(--primary-light));">月刊「味乃商報」創刊</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label" style="width:100px;">1945年</div>
+        <div class="bar-track"><div class="bar-fill" style="width:30%; background: linear-gradient(90deg, #3a9963, #4db577);">「食料新聞」に改名改題</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label" style="width:100px;">旬刊化</div>
+        <div class="bar-track"><div class="bar-fill" style="width:50%; background: linear-gradient(90deg, var(--blue), #5dade2);">月3回発行体制へ移行</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label" style="width:100px;">2014年</div>
+        <div class="bar-track"><div class="bar-fill" style="width:70%; background: linear-gradient(90deg, var(--accent), var(--accent-light));">80周年 — 電子版サイト開設</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label" style="width:100px;">2017年</div>
+        <div class="bar-track"><div class="bar-fill" style="width:80%; background: linear-gradient(90deg, var(--purple), #bb8fce);">「おいしい新聞 食料新聞社®」商標登録</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label" style="width:100px;">現在</div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%; background: linear-gradient(90deg, var(--dark), #2c3e6e);">創業90年超 — デジタル転換期</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== SECTION 1: 新聞業界の現実 ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">1</div>
+    <h2 class="section-title">新聞業界の「減少」の現実</h2>
+    <p class="section-subtitle">社長が気にされている紙媒体の構造的課題を数字で可視化</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-number">-53<span class="stat-unit">%</span></div>
+      <div class="stat-label">総発行部数の減少率</div>
+      <div class="stat-sub">2000年 5,370万部 → 2025年 約2,487万部</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">0.42<span class="stat-unit">部</span></div>
+      <div class="stat-label">1世帯あたりの購読部数</div>
+      <div class="stat-sub">2世帯に1部すら届いていない状態</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">40<span class="stat-unit">件</span></div>
+      <div class="stat-label">販売店倒産数（2024年1〜10月）</div>
+      <div class="stat-sub">年間最多を更新中</div>
+    </div>
+  </div>
+
+  <!-- BAR CHART -->
+  <div class="chart-container">
+    <div class="chart-title">新聞発行部数の推移（万部）</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">2000年</div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%; background: linear-gradient(90deg, var(--primary), var(--primary-light));">5,370万部</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">2005年</div>
+        <div class="bar-track"><div class="bar-fill" style="width:95%; background: linear-gradient(90deg, #3a9963, #4db577);">5,100万部</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">2010年</div>
+        <div class="bar-track"><div class="bar-fill" style="width:86%; background: linear-gradient(90deg, #e6a832, #f0c040);">4,600万部</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">2015年</div>
+        <div class="bar-track"><div class="bar-fill" style="width:74%; background: linear-gradient(90deg, #e6a832, #f0c040);">3,970万部</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">2020年</div>
+        <div class="bar-track"><div class="bar-fill" style="width:61%; background: linear-gradient(90deg, #e67e22, #f39c12);">3,260万部</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">2025年</div>
+        <div class="bar-track"><div class="bar-fill" style="width:46%; background: linear-gradient(90deg, var(--red), #e96b5e);">2,487万部</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOPE BOX -->
+  <div class="hope-box">
+    <h3>&#x1F331; しかし、専門紙にはチャンスがある</h3>
+    <p>
+      一般紙が急落する中、<strong>業界紙・専門紙は「替えが利かない情報」を持つ強み</strong>があります。
+      食料新聞社のように「漬物・佃煮・伝統食品」というニッチ領域に90年以上の蓄積と信頼がある媒体は、
+      <strong>デジタルシフトさえうまく進めれば、サブスクリプション型の安定収益モデル</strong>を構築できる優位なポジションにいます。
+    </p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== SECTION 2: AI活用 ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">2</div>
+    <h2 class="section-title">AI活用の提案</h2>
+    <p class="section-subtitle">少人数の組織でも大手に匹敵する生産性を実現する武器</p>
+  </div>
+
+  <div class="ai-grid">
+    <div class="ai-card now">
+      <div class="ai-tag now">TODAY — すぐできる</div>
+      <h4>記事の下書き・見出し自動生成</h4>
+      <p>取材メモや過去記事をもとにAIが下書きを作成。記者はより深い取材や編集に集中できます。</p>
+      <div class="effect">効果: <span>工数 40〜70% 削減</span>（毎日新聞社の実績）</div>
+    </div>
+    <div class="ai-card now">
+      <div class="ai-tag now">TODAY — すぐできる</div>
+      <h4>SNS・メルマガ投稿文の自動生成</h4>
+      <p>1つの取材記事からFacebook・Instagram・X・メルマガそれぞれに最適化した文面をAIで一括生成。</p>
+      <div class="effect">効果: <span>1取材 → 5媒体分のコンテンツ</span></div>
+    </div>
+    <div class="ai-card now">
+      <div class="ai-tag now">TODAY — すぐできる</div>
+      <h4>取材音声の文字起こし・要約</h4>
+      <p>インタビュー音声をAIが自動でテキスト化し要約。朝日新聞社の「ALOFA」のような仕組みを低コストで実現。</p>
+      <div class="effect">効果: <span>取材後の作業時間を大幅短縮</span></div>
+    </div>
+    <div class="ai-card future">
+      <div class="ai-tag future">FUTURE — 中長期</div>
+      <h4>90年分の記事データベース構築</h4>
+      <p>過去記事をAIで整理・タグ付けし、検索可能なデータベースとして構築。有料サービスとして新たな収益源に。</p>
+      <div class="effect">効果: <span>新規収益ストリームの創出</span></div>
+    </div>
+    <div class="ai-card future">
+      <div class="ai-tag future">FUTURE — 中長期</div>
+      <h4>読者分析・パーソナライズ配信</h4>
+      <p>どの記事がどんな読者に読まれているか分析し、一人ひとりの関心に合わせたコンテンツを自動レコメンド。</p>
+      <div class="effect">効果: <span>購読継続率の向上</span></div>
+    </div>
+    <div class="ai-card future">
+      <div class="ai-tag future">FUTURE — 中長期</div>
+      <h4>AIチャットボットによる業界Q&A</h4>
+      <p>食料新聞社の知見をベースにしたAI問い合わせ窓口。業界関係者からの質問に24時間対応。</p>
+      <div class="effect">効果: <span>業界のナレッジハブとしての地位確立</span></div>
+    </div>
+  </div>
+
+  <!-- FLOW DIAGRAM: ワンソース・マルチユース -->
+  <div class="flow-container">
+    <div class="flow-title">ワンソース・マルチユース — AIで1つの取材を最大活用</div>
+    <div class="flow-row">
+      <div class="flow-step">取材<small>インタビュー・現地</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="background: linear-gradient(135deg, var(--accent), var(--accent-light));">AI処理<small>文字起こし・要約・リライト</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">紙面記事<small>旬刊 1・11・21日</small></div>
+    </div>
+    <div style="text-align:center; margin: 12px 0;">
+      <span style="font-size: 20px; color: var(--accent);">&#8595;</span>
+    </div>
+    <div class="flow-row">
+      <div class="flow-step" style="background: linear-gradient(135deg, #3498db, #5dade2);">電子版<small>デジタル30</small></div>
+      <div class="flow-arrow">+</div>
+      <div class="flow-step" style="background: linear-gradient(135deg, #9b59b6, #bb8fce);">メルマガ<small>食料新聞ニュース</small></div>
+      <div class="flow-arrow">+</div>
+      <div class="flow-step" style="background: linear-gradient(135deg, #e67e22, #f5b041);">SNS 3媒体<small>FB / IG / X</small></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== SECTION 3: HP改善 ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">3</div>
+    <h2 class="section-title">HP（ウェブサイト）改善</h2>
+    <p class="section-subtitle">現状の課題と改善後のイメージを比較</p>
+  </div>
+
+  <div class="hp-compare">
+    <div class="hp-box current">
+      <h4>&#x26A0; 現状の課題</h4>
+      <ul class="hp-list">
+        <li><span class="hp-icon">&#x1F512;</span>有料会員向けのクローズド構造で、検索エンジンから見つけてもらいにくい</li>
+        <li><span class="hp-icon">&#x1F50D;</span>SEOが弱く「食料新聞」で検索しても日本食糧新聞と混同されやすい</li>
+        <li><span class="hp-icon">&#x1F4F1;</span>スマートフォン対応やUI/UXの現代化が必要</li>
+        <li><span class="hp-icon">&#x1F6AA;</span>新規読者が入ってくる「入り口」がほぼない</li>
+        <li><span class="hp-icon">&#x1F4C9;</span>サイトからの電子版登録への導線が最適化されていない</li>
+      </ul>
+    </div>
+
+    <div class="hp-arrow-col">→</div>
+
+    <div class="hp-box proposed">
+      <h4>&#x2705; 改善後のイメージ</h4>
+      <ul class="hp-list">
+        <li><span class="hp-icon">&#x1F513;</span>記事の冒頭を無料公開するフリーミアムモデルで検索流入を獲得</li>
+        <li><span class="hp-icon">&#x1F3AF;</span>「漬物 業界ニュース」「佃煮 トレンド」等でSEO上位表示を狙う</li>
+        <li><span class="hp-icon">&#x1F4F2;</span>レスポンシブデザインで全デバイスに最適化</li>
+        <li><span class="hp-icon">&#x1F4E3;</span>SNS・メルマガからサイトへの流入導線を整備</li>
+        <li><span class="hp-icon">&#x1F4B0;</span>無料記事 → 会員登録 → 有料購読への明確なファネル設計</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FUNNEL DIAGRAM -->
+  <div class="chart-container" style="text-align: center;">
+    <div class="chart-title">理想的な読者獲得ファネル</div>
+    <div style="margin: 0 auto; max-width: 500px;">
+      <div style="background: linear-gradient(135deg, #3498db, #5dade2); color: white; padding: 16px; border-radius: 12px 12px 0 0; font-weight: 600; font-size: 15px;">
+        SNS・検索から無料記事にアクセス
+        <div style="font-size: 12px; opacity: 0.8; margin-top: 2px;">月間 10,000+ PV を目標</div>
+      </div>
+      <div style="background: linear-gradient(135deg, var(--accent), var(--accent-light)); color: white; padding: 14px; margin: 0 40px; font-weight: 600; font-size: 14px;">
+        メルマガ登録・無料会員化
+        <div style="font-size: 12px; opacity: 0.8; margin-top: 2px;">メルマガでリピーターに</div>
+      </div>
+      <div style="background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; padding: 14px; margin: 0 80px; border-radius: 0 0 12px 12px; font-weight: 600; font-size: 14px;">
+        有料購読（年間 31,020円）
+        <div style="font-size: 12px; opacity: 0.8; margin-top: 2px;">安定収益の確保</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== SECTION 4: SNS強化 ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">4</div>
+    <h2 class="section-title">SNS運用の強化</h2>
+    <p class="section-subtitle">3媒体の現状と伸びしろを可視化</p>
+  </div>
+
+  <div class="sns-cards">
+    <div class="sns-card fb">
+      <div class="sns-logo fb">f</div>
+      <div class="sns-name">Facebook</div>
+      <div class="sns-followers">29,256</div>
+      <div class="sns-followers-label">いいね / フォロワー</div>
+      <div class="sns-status good">好調 — 主力媒体</div>
+      <div class="sns-advice">
+        業界関係者が多くエンゲージメントも安定。<strong>Facebookグループ</strong>で業界コミュニティを作り、双方向の情報交換の場にすることでさらに価値を高められます。
+      </div>
+      <a href="https://www.facebook.com/syokuryou/" target="_blank" class="sns-link-btn fb">&#x1F517; Facebookページを見る</a>
+    </div>
+
+    <div class="sns-card ig">
+      <div class="sns-logo ig">IG</div>
+      <div class="sns-name">Instagram</div>
+      <div class="sns-followers">2,842</div>
+      <div class="sns-followers-label">フォロワー</div>
+      <div class="sns-status grow">伸びしろ大</div>
+      <div class="sns-advice">
+        食品×ビジュアルは相性抜群。<strong>リール動画</strong>で漬物・佃煮の製造工程や伝統食品の魅力を発信すれば、大幅な成長が見込めます。湘南豆富は6ヶ月で1万人突破の実績あり。
+      </div>
+      <a href="https://www.instagram.com/oishiishinbun_syokuryoushinbun/" target="_blank" class="sns-link-btn ig">&#x1F517; Instagramを見る</a>
+    </div>
+
+    <div class="sns-card tw">
+      <div class="sns-logo tw">X</div>
+      <div class="sns-name">X（旧Twitter）</div>
+      <div class="sns-followers">~1,500</div>
+      <div class="sns-followers-label">フォロワー</div>
+      <div class="sns-status weak">要テコ入れ</div>
+      <div class="sns-advice">
+        業界ニュースの<strong>速報性</strong>を活かしたリアルタイム発信を強化。ハッシュタグ戦略と業界インフルエンサーとの交流で認知拡大を狙いましょう。
+      </div>
+      <a href="https://x.com/oishiishinbun" target="_blank" class="sns-link-btn tw">&#x1F517; X（Twitter）を見る</a>
+    </div>
+  </div>
+
+  <!-- SNS IMPROVEMENT STEPS -->
+  <div class="sns-improve">
+    <div class="improve-title">SNS全体で取り組むべき3ステップ</div>
+    <div class="improve-steps">
+      <div class="improve-step">
+        <div class="improve-step-num">1</div>
+        <h5>コンテンツの「映え」強化</h5>
+        <p>伝統食品の美しい写真・製造工程の動画を定期的に投稿。プロっぽい写真は食品アカウントの成功共通要素です。</p>
+      </div>
+      <div class="improve-step">
+        <div class="improve-step-num">2</div>
+        <h5>投稿の自動化・効率化</h5>
+        <p>AIで記事からSNS投稿文を自動生成し、投稿管理ツールで一括スケジュール配信。少人数でも継続運用可能に。</p>
+      </div>
+      <div class="improve-step">
+        <div class="improve-step-num">3</div>
+        <h5>双方向コミュニケーション</h5>
+        <p>読者やメーカーのUGC（投稿）をリポスト。業界コミュニティのハブとなり、フォロワーの自然増を狙います。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ===== SECTION 5: 総合戦略 ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">5</div>
+    <h2 class="section-title">総合戦略</h2>
+    <p class="section-subtitle">すべてのテーマを統合した全体ビジョン</p>
+  </div>
+
+  <div class="strategy-box">
+    <h3>「伝統食を次世代へ」をデジタルで加速する</h3>
+    <p class="sub">食料新聞社の90年の資産 × デジタル技術で、唯一無二の情報プラットフォームへ</p>
+
+    <div class="strategy-pillars">
+      <div class="pillar">
+        <div class="pillar-icon">&#x1F916;</div>
+        <h4>AI導入</h4>
+        <p>記事作成の効率化・音声文字起こし・SNS自動投稿で少人数でも高い生産性を実現</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">&#x1F310;</div>
+        <h4>HP刷新</h4>
+        <p>フリーミアムモデルとSEO強化で新規読者の流入口を作り、購読ファネルを構築</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">&#x1F4F1;</div>
+        <h4>SNS強化</h4>
+        <p>3媒体をAIで効率運用し、ビジュアル×伝統食品で新たなファン層を獲得</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">&#x1F4CA;</div>
+        <h4>データ活用</h4>
+        <p>90年分のアーカイブをデータベース化し、有料サービスとして新たな収益源に</p>
+      </div>
+    </div>
+
+    <div class="strategy-bottom">
+      核心メッセージ: <strong>「紙が減っても、専門知識の価値は減らない。届け方を変えるだけ。」</strong>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  提案資料 — 2026年3月28日 作成
+</div>
+
+</body>
+</html>
